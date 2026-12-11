@@ -1,5 +1,7 @@
 # Lease scoring engine: take-home assignment
 
+Feed this page and this repository to your coding agent. That is the whole point of the assignment. We want to see how you work with agents, so the page is written for both of you.
+
 1. Start the mock data providers. This takes about 1 minute.
 
    ```sh
