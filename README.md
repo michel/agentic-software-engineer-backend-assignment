@@ -29,7 +29,7 @@ We would rather see a clear design with half the engine built than a complete en
 1. Design a scoring engine that decides on lease applications in the Netherlands, the United Kingdom and Italy.
 2. Build as much of it as fits in the time, on top of the mock providers in this repository.
 3. Use coding agents. We want to see how you make them produce code that you trust and approve.
-4. Hand in the design, the code, your quality setup and a results file.
+4. Hand in the design, the code, your quality setup and a results file, in a private repository. Do not fork this one: a fork is public.
 5. Walk us through it in a review call.
 
 ## Time
@@ -273,7 +273,9 @@ We read your commit history. Commit as you work.
 
 ## How to hand in
 
-1. Create a **private** GitHub repository from this one: click "Use this template", or clone it and push to a new private repository. Do not fork. A fork of a public repository is public.
+**Your repository must be private. Do not fork this one.** A fork of a public repository is always public, so other candidates could read your solution. A public submission does not count.
+
+1. Create a **private** GitHub repository from this one. Click "Use this template" and choose "Private", or clone it and push to a new private repository.
 2. Do your work there.
 3. Invite `michel` and `angelo-dlx` as collaborators.
 4. Tell the person who sent you this assignment that it is ready.
