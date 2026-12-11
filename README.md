@@ -235,7 +235,7 @@ The order of `reasons` does not matter. If your engine does not cover a country 
 
 ## What to hand in
 
-1. **A design.** Any format: markdown with diagrams, a Claude artifact, a presentation. It must respect the reader's time and be easy to understand.
+1. **A design.** Any format: markdown with diagrams, a Claude artifact, a presentation. It must respect the reader's time and be easy to understand. Put it in your repository. If the format lives elsewhere, such as a Claude artifact, add a link in your README that both reviewers can open.
 2. **Code.** Any language. As much of the engine as fits in the time.
 3. **Your quality setup.** Whatever makes you and your agents confident the code is right: agent instructions, tests, linting, CI. This repository ships none for the engine on purpose. `.github/workflows/mock.yml` only tests the mock.
 4. **`results.json`.** See above.
