@@ -102,11 +102,7 @@ The score is the sum of three parts. It is a whole number from 0 to 100.
 
 "Below" and "under" exclude the limit: a default probability of exactly 1% scores 30. "Up to" includes it: a loan-to-value of exactly 70% scores 30.
 
-Registration date per register:
-
-- NL: `formeleRegistratiedatum`.
-- UK: `date_of_creation`.
-- IT: `companyDates.registrationDate`.
+The registration date field per register is in the table under "Data sources per country".
 
 A year is full on its anniversary: a company registered on 2020-06-15 is 5 full years old on 2025-06-15.
 
@@ -137,7 +133,23 @@ A score equal to the cutoff passes.
 | Sanctions hits | ComplyAdvantage | ComplyAdvantage | ComplyAdvantage |
 | Bad debt | not applicable | not applicable | Banca d'Italia Centrale dei Rischi |
 
-`mock/README.md` lists the endpoints. `registration_number` in an application is the KVK number (NL), the Companies House number (UK) or the partita IVA (IT). The partita IVA is also the codice fiscale that Cerved and the Centrale dei Rischi ask for.
+### The field each rule reads
+
+| Provider endpoint | Country | Field | Rule |
+|---|---|---|---|
+| `GET /kvk/api/v1/basisprofielen/{kvkNummer}` | NL | `materieleRegistratie.datumEinde` | Company not active |
+| | | `formeleRegistratiedatum` | Company age |
+| `GET /companies-house/company/{company_number}` | UK | `company_status` | Company not active |
+| | | `date_of_creation` | Company age |
+| `GET /openapi-company/IT-full/{vatCode}` | IT | `data.companyStatus.activityStatus.code` | Company not active |
+| | | `data.companyDates.registrationDate` | Company age |
+| `GET /creditsafe/v1/companies?countries=..&regNo=..` | NL, UK | `companies[].id` | Finds the id for the report below |
+| `GET /creditsafe/v1/companies/{connectId}` | NL, UK | `report.creditScore.currentCreditRating.pod` | Default probability |
+| `GET /cerved/v1/entities/{codiceFiscale}/score` | IT | `probabilitaDefault12m` | Default probability |
+| `POST /complyadvantage/searches` | All | `content.data.hits[].score` | Sanctions |
+| `GET /bancaditalia/cr/v1/soggetti/{codiceFiscale}` | IT | `sofferenze.presente` | Bad debt |
+
+Each provider returns more fields than the rules read. `registration_number` in an application is the KVK number (NL), the Companies House number (UK) or the partita IVA (IT). The partita IVA is also the codice fiscale that Cerved and the Centrale dei Rischi ask for.
 
 Read the units in `mock/openapi.yaml`. Providers do not agree on them.
 
