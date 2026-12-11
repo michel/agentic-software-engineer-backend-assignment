@@ -14,7 +14,7 @@
 
 3. Open http://localhost:8091/docs in a browser. It shows every provider endpoint and schema in a [Scalar](https://scalar.com/) API reference. Click "Test Request" on an endpoint to call the mock. No authentication is needed.
 
-4. Read this page. It takes about 7 minutes.
+4. Read this page. It takes about 10 minutes.
 
 ## What matters most
 
