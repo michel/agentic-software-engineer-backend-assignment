@@ -16,6 +16,12 @@
 
 4. Read this page. It takes about 7 minutes.
 
+## What matters most
+
+A good design that you understand and can explain matters more than a finished solution.
+
+We would rather see a clear design with half the engine built than a complete engine you cannot explain. The review call is about your design and your reasoning.
+
 ## The assignment in five lines
 
 1. Design a scoring engine that decides on lease applications in the Netherlands, the United Kingdom and Italy.
@@ -28,7 +34,7 @@
 
 Spend at most 5 hours. There is no clock and no deadline. We know this is a lot to ask, and we respect your time.
 
-A complete engine is not the goal. When the time is up, stop and write down what you would do next.
+A complete engine is not the goal. Spend the time on the design first. When the time is up, stop and write down what you would do next.
 
 ## The role
 
@@ -48,7 +54,7 @@ The assignment keeps three hard parts of the real engine, at small scale.
 
 Your solution must support three kinds of change:
 
-1. **Configuration.** Thresholds, bands and cutoffs change per country without a code change.
+1. **Configuration.** Thresholds, bands and cutoffs change per country.
 2. **More countries.** A new country brings its own providers and sometimes its own rules.
 3. **More rules.** A new rule can read a provider that no rule reads today.
 
@@ -180,7 +186,7 @@ The order of `reasons` does not matter. If your engine does not cover a country 
 ### Questions your design must answer
 
 1. How do you add a rule, a country and a data source? What changes and what stays untouched?
-2. How does a threshold change for one country without a code change? How do you know which version of the rules made a given decision?
+2. How does a threshold change for one country? How do you know which version of the rules made a given decision?
 3. How would simulation work: trying a changed rule set on many applications before adopting it?
 4. What does a decision record, so that a person can explain it to a customer or an auditor a year later?
 5. What did you reject or leave out on purpose, and why?
@@ -189,7 +195,7 @@ Design for all three countries, even if your code covers fewer.
 
 ### Stretch goal: simulation
 
-Run the 18 applications under two versions of the rule set, for example an NL cutoff of 60 and of 55. Show how the decisions shift per country, in any format. No code change between the two runs. `results.json` holds the result under the rules on this page.
+Run the 18 applications under two versions of the rule set, for example an NL cutoff of 60 and of 55. Show how the decisions shift per country, in any format. `results.json` holds the result under the rules on this page.
 
 Skip this if the time is up. Question 3 above still needs an answer.
 
