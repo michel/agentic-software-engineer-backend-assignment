@@ -106,7 +106,7 @@ The score is the sum of three parts. It is a whole number from 0 to 100.
 |---|---|---|
 | Default probability | 12-month probability of default from the credit bureau | below 0.5% → 50, below 1% → 40, below 2% → 30, below 3.5% → 20, below 5% → 10, otherwise 0 |
 | Loan-to-value | `requested_amount / asset_value` | up to 70% → 30, up to 85% → 20, up to 100% → 10, otherwise 0 |
-| Company age | Full years from the registration date to the application's `assessment_date` | under 1 → 0, under 3 → 8, under 5 → 14, otherwise 20 |
+| Company age | Full years from the registration date to the application's `assessment_date` | under 1 → 0, under 3 → 8, under 5 → 14, 5 or more → 20 |
 
 "Below" and "under" exclude the limit: a default probability of exactly 1% scores 30. "Up to" includes it: a loan-to-value of exactly 70% scores 30.
 
