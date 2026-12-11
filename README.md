@@ -52,7 +52,7 @@ The assignment keeps three hard parts of the real engine, at small scale.
 2. **Countries differ.** Each country has its own providers, its own response shapes and units, and sometimes its own rules and thresholds.
 3. **Risk appetite changes.** The business must be able to try a changed rule set on many applications before adopting it.
 
-Your solution must support three kinds of change:
+Your solution should take into account that it needs to support extension in three ways:
 
 1. **Configuration.** Thresholds, bands and cutoffs change per country.
 2. **More countries.** A new country brings its own providers and sometimes its own rules.
