@@ -1,0 +1,77 @@
+{
+  "companyId": "GB-X-568092142",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "GB-X-568092142",
+    "companySummary": {
+      "businessName": "Thornbury Scaffolding Ltd",
+      "country": "GB",
+      "companyRegistrationNumber": "99000105",
+      "mainActivity": {
+        "code": "43991"
+      },
+      "companyStatus": {
+        "status": "Active",
+        "description": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Thornbury Scaffolding Ltd",
+        "companyRegistrationNumber": "99000105",
+        "country": "GB",
+        "companyRegistrationDate": "2018-07-01T00:00:00Z",
+        "legalForm": {
+          "description": "Private limited with Share Capital"
+        },
+        "companyStatus": {
+          "status": "Active",
+          "description": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "B",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "90"
+        },
+        "creditLimit": {
+          "currency": "GBP",
+          "value": "40000"
+        },
+        "pod": 0.7
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "ccjSummary": {
+        "exactRegistered": 0,
+        "numberOfSatisfied": 0,
+        "valueOfExact": 0,
+        "numberOfWrits": 0
+      },
+      "countyCourtJudgements": {
+        "registered": {
+          "exact": [],
+          "possible": []
+        }
+      }
+    },
+    "paymentData": {
+      "dbt": 8.0,
+      "paymentsOnFile": 22,
+      "totalInvoiceValues": 250000,
+      "paymentTrend": "Stable"
+    }
+  }
+}

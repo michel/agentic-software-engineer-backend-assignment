@@ -1,0 +1,14 @@
+{
+  "codiceFiscale": "99000060154",
+  "ragioneSociale": "Costa Imballaggi S.r.l.",
+  "dataElaborazione": "2026-11-30",
+  "cervedGroupScore": {
+    "classe": "SOLVIBILITA",
+    "punteggio": 85
+  },
+  "probabilitaDefault12m": 0.015,
+  "fido": {
+    "importo": 30000,
+    "valuta": "EUR"
+  }
+}

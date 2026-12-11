@@ -1,0 +1,10 @@
+services:
+  mock:
+    build: ./mock
+    ports:
+      - "8091:8091"
+    healthcheck:
+      test: ["CMD", "/wget", "-q", "-O", "/dev/null", "http://127.0.0.1:8091/health"]
+      interval: 5s
+      timeout: 2s
+      retries: 5

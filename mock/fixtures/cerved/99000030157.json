@@ -1,0 +1,14 @@
+{
+  "codiceFiscale": "99000030157",
+  "ragioneSociale": "Edilizia Ferraro S.r.l.",
+  "dataElaborazione": "2026-11-30",
+  "cervedGroupScore": {
+    "classe": "SICUREZZA",
+    "punteggio": 91
+  },
+  "probabilitaDefault12m": 0.009,
+  "fido": {
+    "importo": 16000,
+    "valuta": "EUR"
+  }
+}

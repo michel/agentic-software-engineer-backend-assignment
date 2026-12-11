@@ -1,0 +1,42 @@
+{
+  "kvkNummer": "90000102",
+  "indNonMailing": "Nee",
+  "naam": "Van Dijk Bouwmaterialen B.V.",
+  "formeleRegistratiedatum": "20090615",
+  "materieleRegistratie": {
+    "datumAanvang": "20090615",
+    "datumEinde": "20260831"
+  },
+  "statutaireNaam": "Van Dijk Bouwmaterialen B.V.",
+  "handelsnamen": [
+    {
+      "naam": "Van Dijk Bouwmaterialen B.V.",
+      "volgorde": 0
+    }
+  ],
+  "sbiActiviteiten": [
+    {
+      "sbiCode": "4673",
+      "indHoofdactiviteit": "Ja"
+    }
+  ],
+  "_embedded": {
+    "eigenaar": {
+      "rechtsvorm": "BeslotenVennootschap",
+      "uitgebreideRechtsvorm": "Besloten Vennootschap"
+    },
+    "hoofdvestiging": {
+      "adressen": [
+        {
+          "type": "bezoekadres",
+          "indAfgeschermd": "Nee",
+          "straatnaam": "Industrieweg",
+          "huisnummer": 22,
+          "postcode": "3542AD",
+          "plaats": "Utrecht",
+          "land": "Nederland"
+        }
+      ]
+    }
+  }
+}

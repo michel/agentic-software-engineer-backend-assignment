@@ -1,0 +1,41 @@
+{
+  "kvkNummer": "90000106",
+  "indNonMailing": "Nee",
+  "naam": "Lindeboom Machines B.V.",
+  "formeleRegistratiedatum": "20260315",
+  "materieleRegistratie": {
+    "datumAanvang": "20260315"
+  },
+  "statutaireNaam": "Lindeboom Machines B.V.",
+  "handelsnamen": [
+    {
+      "naam": "Lindeboom Machines B.V.",
+      "volgorde": 0
+    }
+  ],
+  "sbiActiviteiten": [
+    {
+      "sbiCode": "4662",
+      "indHoofdactiviteit": "Ja"
+    }
+  ],
+  "_embedded": {
+    "eigenaar": {
+      "rechtsvorm": "BeslotenVennootschap",
+      "uitgebreideRechtsvorm": "Besloten Vennootschap"
+    },
+    "hoofdvestiging": {
+      "adressen": [
+        {
+          "type": "bezoekadres",
+          "indAfgeschermd": "Nee",
+          "straatnaam": "Molenlaan",
+          "huisnummer": 18,
+          "postcode": "5611CD",
+          "plaats": "Eindhoven",
+          "land": "Nederland"
+        }
+      ]
+    }
+  }
+}

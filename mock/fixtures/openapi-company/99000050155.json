@@ -1,0 +1,46 @@
+{
+  "data": {
+    "companyDetails": {
+      "vatCode": "99000050155",
+      "taxCode": "99000050155",
+      "companyName": "Rinaldi Macchine Agricole S.r.l.",
+      "lastUpdateDate": "2026-11-30T00:00:00.000Z"
+    },
+    "address": {
+      "streetName": "Via Emilia 230",
+      "zipCode": "42124",
+      "town": "Reggio Emilia",
+      "region": {
+        "description": "Emilia-Romagna"
+      },
+      "country": {
+        "code": "IT"
+      }
+    },
+    "companyStatus": {
+      "activityStatus": {
+        "code": "A",
+        "description": "Enable"
+      }
+    },
+    "companyDates": {
+      "registrationDate": "2023-02-10T00:00:00.000Z",
+      "incorporationDate": "2023-02-10T00:00:00.000Z",
+      "startDate": "2023-02-10T00:00:00.000Z"
+    },
+    "legalForm": {
+      "detailedLegalForm": {
+        "code": "SR",
+        "description": "SOCIETA' A RESPONSABILITA' LIMITATA"
+      }
+    },
+    "atecoClassification": {
+      "ateco2022": {
+        "code": "283000"
+      }
+    }
+  },
+  "success": true,
+  "message": "",
+  "error": null
+}

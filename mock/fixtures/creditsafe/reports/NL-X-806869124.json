@@ -1,0 +1,63 @@
+{
+  "companyId": "NL-X-806869124",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "NL-X-806869124",
+    "companySummary": {
+      "businessName": "Veldkamp Agri B.V.",
+      "country": "NL",
+      "companyRegistrationNumber": "90000105",
+      "mainActivity": {
+        "code": "0161"
+      },
+      "companyStatus": {
+        "status": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Veldkamp Agri B.V.",
+        "companyRegistrationNumber": "90000105",
+        "country": "NL",
+        "companyRegistrationDate": "2024-05-20T00:00:00Z",
+        "legalForm": {
+          "description": "Besloten vennootschap"
+        },
+        "companyStatus": {
+          "status": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "B",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "85"
+        },
+        "creditLimit": {
+          "currency": "EUR",
+          "value": "25000"
+        },
+        "pod": 1.0
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "courtData": []
+    },
+    "additionalInformation": {
+      "misc": {
+        "kvkStatus": "Actief"
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "codiceFiscale": "99000050155",
+  "denominazione": "Rinaldi Macchine Agricole S.r.l.",
+  "dataRiferimento": "2026-10-31",
+  "categorie": [
+    {
+      "categoria": "RISCHI_A_SCADENZA",
+      "descrizione": "Rischi a scadenza",
+      "accordato": 120000,
+      "utilizzato": 80000
+    },
+    {
+      "categoria": "RISCHI_AUTOLIQUIDANTI",
+      "descrizione": "Rischi autoliquidanti",
+      "accordato": 30000,
+      "utilizzato": 17000
+    },
+    {
+      "categoria": "RISCHI_A_REVOCA",
+      "descrizione": "Rischi a revoca",
+      "accordato": 15000,
+      "utilizzato": 8000
+    }
+  ],
+  "sofferenze": {
+    "presente": false,
+    "importo": 0
+  }
+}

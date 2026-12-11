@@ -1,0 +1,23 @@
+{
+  "company_number": "99000104",
+  "company_name": "ASHBY CATERING EQUIPMENT LTD",
+  "company_status": "active",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "date_of_creation": "2022-02-14",
+  "sic_codes": [
+    "46690"
+  ],
+  "registered_office_address": {
+    "premises": "27",
+    "address_line_1": "Station Road",
+    "locality": "Ashby-de-la-Zouch",
+    "region": "Leicestershire",
+    "postal_code": "LE65 1BW",
+    "country": "United Kingdom"
+  },
+  "has_insolvency_history": false,
+  "links": {
+    "self": "/company/99000104"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "kvkNummer": "90000104",
+  "indNonMailing": "Nee",
+  "naam": "Noordzee Logistiek B.V.",
+  "formeleRegistratiedatum": "20160901",
+  "materieleRegistratie": {
+    "datumAanvang": "20160901"
+  },
+  "statutaireNaam": "Noordzee Logistiek B.V.",
+  "handelsnamen": [
+    {
+      "naam": "Noordzee Logistiek B.V.",
+      "volgorde": 0
+    }
+  ],
+  "sbiActiviteiten": [
+    {
+      "sbiCode": "5229",
+      "indHoofdactiviteit": "Ja"
+    }
+  ],
+  "_embedded": {
+    "eigenaar": {
+      "rechtsvorm": "BeslotenVennootschap",
+      "uitgebreideRechtsvorm": "Besloten Vennootschap"
+    },
+    "hoofdvestiging": {
+      "adressen": [
+        {
+          "type": "bezoekadres",
+          "indAfgeschermd": "Nee",
+          "straatnaam": "Havenweg",
+          "huisnummer": 60,
+          "postcode": "1976BV",
+          "plaats": "IJmuiden",
+          "land": "Nederland"
+        }
+      ]
+    }
+  }
+}

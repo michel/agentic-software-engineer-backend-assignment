@@ -1,0 +1,14 @@
+{
+  "codiceFiscale": "99000040156",
+  "ragioneSociale": "Marmi Santoro S.r.l.",
+  "dataElaborazione": "2026-11-30",
+  "cervedGroupScore": {
+    "classe": "RISCHIO",
+    "punteggio": 40
+  },
+  "probabilitaDefault12m": 0.06,
+  "fido": {
+    "importo": 10000,
+    "valuta": "EUR"
+  }
+}

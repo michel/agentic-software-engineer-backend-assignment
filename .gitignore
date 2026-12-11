@@ -1,0 +1,14 @@
+# Go
+/mock/mock
+*.test
+*.out
+coverage.*
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+
+# Local environment
+.env
+.env.*

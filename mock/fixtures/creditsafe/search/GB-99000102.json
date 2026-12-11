@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "GB-X-111753547",
+      "country": "GB",
+      "regNo": "99000102",
+      "name": "Pennine Haulage Ltd",
+      "status": "NonActive",
+      "address": {
+        "simpleValue": "4 Canal Street, Halifax, HX1 2RE",
+        "postCode": "HX1 2RE"
+      },
+      "activityCode": "49410"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "NL-X-604300302",
+      "country": "NL",
+      "regNo": "90000103",
+      "name": "Kleinhout Fietsen B.V.",
+      "status": "Active",
+      "address": {
+        "simpleValue": "Kerkstraat 7, Groningen, 9711HN",
+        "postCode": "9711HN"
+      },
+      "activityCode": "4764"
+    }
+  ]
+}

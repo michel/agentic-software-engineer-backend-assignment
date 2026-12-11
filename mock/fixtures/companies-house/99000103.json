@@ -1,0 +1,23 @@
+{
+  "company_number": "99000103",
+  "company_name": "CASTLEFIELD PRINT LTD",
+  "company_status": "active",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "date_of_creation": "2005-02-08",
+  "sic_codes": [
+    "18129"
+  ],
+  "registered_office_address": {
+    "premises": "88",
+    "address_line_1": "Deansgate",
+    "locality": "Manchester",
+    "region": "Greater Manchester",
+    "postal_code": "M3 2FW",
+    "country": "United Kingdom"
+  },
+  "has_insolvency_history": false,
+  "links": {
+    "self": "/company/99000103"
+  }
+}

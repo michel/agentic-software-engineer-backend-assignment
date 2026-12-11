@@ -1,0 +1,41 @@
+{
+  "kvkNummer": "90000103",
+  "indNonMailing": "Nee",
+  "naam": "Kleinhout Fietsen B.V.",
+  "formeleRegistratiedatum": "20190110",
+  "materieleRegistratie": {
+    "datumAanvang": "20190110"
+  },
+  "statutaireNaam": "Kleinhout Fietsen B.V.",
+  "handelsnamen": [
+    {
+      "naam": "Kleinhout Fietsen B.V.",
+      "volgorde": 0
+    }
+  ],
+  "sbiActiviteiten": [
+    {
+      "sbiCode": "4764",
+      "indHoofdactiviteit": "Ja"
+    }
+  ],
+  "_embedded": {
+    "eigenaar": {
+      "rechtsvorm": "BeslotenVennootschap",
+      "uitgebreideRechtsvorm": "Besloten Vennootschap"
+    },
+    "hoofdvestiging": {
+      "adressen": [
+        {
+          "type": "bezoekadres",
+          "indAfgeschermd": "Nee",
+          "straatnaam": "Kerkstraat",
+          "huisnummer": 7,
+          "postcode": "9711HN",
+          "plaats": "Groningen",
+          "land": "Nederland"
+        }
+      ]
+    }
+  }
+}

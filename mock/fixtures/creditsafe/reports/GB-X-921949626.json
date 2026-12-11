@@ -1,0 +1,77 @@
+{
+  "companyId": "GB-X-921949626",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "GB-X-921949626",
+    "companySummary": {
+      "businessName": "Harlow Plant Hire Ltd",
+      "country": "GB",
+      "companyRegistrationNumber": "99000101",
+      "mainActivity": {
+        "code": "77320"
+      },
+      "companyStatus": {
+        "status": "Active",
+        "description": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Harlow Plant Hire Ltd",
+        "companyRegistrationNumber": "99000101",
+        "country": "GB",
+        "companyRegistrationDate": "2015-04-22T00:00:00Z",
+        "legalForm": {
+          "description": "Private limited with Share Capital"
+        },
+        "companyStatus": {
+          "status": "Active",
+          "description": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "A",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "96"
+        },
+        "creditLimit": {
+          "currency": "GBP",
+          "value": "100000"
+        },
+        "pod": 0.3
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "ccjSummary": {
+        "exactRegistered": 0,
+        "numberOfSatisfied": 0,
+        "valueOfExact": 0,
+        "numberOfWrits": 0
+      },
+      "countyCourtJudgements": {
+        "registered": {
+          "exact": [],
+          "possible": []
+        }
+      }
+    },
+    "paymentData": {
+      "dbt": 4.0,
+      "paymentsOnFile": 10,
+      "totalInvoiceValues": 150000,
+      "paymentTrend": "Stable"
+    }
+  }
+}

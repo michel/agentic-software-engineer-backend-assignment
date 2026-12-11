@@ -1,0 +1,41 @@
+{
+  "kvkNummer": "90000105",
+  "indNonMailing": "Nee",
+  "naam": "Veldkamp Agri B.V.",
+  "formeleRegistratiedatum": "20240520",
+  "materieleRegistratie": {
+    "datumAanvang": "20240520"
+  },
+  "statutaireNaam": "Veldkamp Agri B.V.",
+  "handelsnamen": [
+    {
+      "naam": "Veldkamp Agri B.V.",
+      "volgorde": 0
+    }
+  ],
+  "sbiActiviteiten": [
+    {
+      "sbiCode": "0161",
+      "indHoofdactiviteit": "Ja"
+    }
+  ],
+  "_embedded": {
+    "eigenaar": {
+      "rechtsvorm": "BeslotenVennootschap",
+      "uitgebreideRechtsvorm": "Besloten Vennootschap"
+    },
+    "hoofdvestiging": {
+      "adressen": [
+        {
+          "type": "bezoekadres",
+          "indAfgeschermd": "Nee",
+          "straatnaam": "Dorpsstraat",
+          "huisnummer": 3,
+          "postcode": "7471AA",
+          "plaats": "Goor",
+          "land": "Nederland"
+        }
+      ]
+    }
+  }
+}

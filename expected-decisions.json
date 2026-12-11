@@ -1,0 +1,91 @@
+[
+  {
+    "application_id": "APP-NL-01",
+    "decision": "APPROVE",
+    "score": 80,
+    "reasons": []
+  },
+  {
+    "application_id": "APP-NL-02",
+    "decision": "DECLINE",
+    "score": 70,
+    "reasons": [
+      "COMPANY_NOT_ACTIVE"
+    ]
+  },
+  {
+    "application_id": "APP-NL-03",
+    "decision": "DECLINE",
+    "score": 100,
+    "reasons": [
+      "AMOUNT_OUT_OF_RANGE"
+    ]
+  },
+  {
+    "application_id": "APP-NL-04",
+    "decision": "REFER",
+    "score": 90,
+    "reasons": [
+      "SANCTIONS_POTENTIAL_MATCH"
+    ]
+  },
+  {
+    "application_id": "APP-UK-01",
+    "decision": "APPROVE",
+    "score": 100,
+    "reasons": []
+  },
+  {
+    "application_id": "APP-UK-02",
+    "decision": "DECLINE",
+    "score": 70,
+    "reasons": [
+      "COMPANY_NOT_ACTIVE"
+    ]
+  },
+  {
+    "application_id": "APP-UK-03",
+    "decision": "DECLINE",
+    "score": 100,
+    "reasons": [
+      "AMOUNT_OUT_OF_RANGE"
+    ]
+  },
+  {
+    "application_id": "APP-UK-04",
+    "decision": "APPROVE",
+    "score": 74,
+    "reasons": []
+  },
+  {
+    "application_id": "APP-IT-01",
+    "decision": "APPROVE",
+    "score": 80,
+    "reasons": []
+  },
+  {
+    "application_id": "APP-IT-02",
+    "decision": "DECLINE",
+    "score": 50,
+    "reasons": [
+      "BAD_DEBT_ON_RECORD",
+      "SCORE_BELOW_CUTOFF"
+    ]
+  },
+  {
+    "application_id": "APP-IT-03",
+    "decision": "DECLINE",
+    "score": 90,
+    "reasons": [
+      "COMPANY_NOT_ACTIVE"
+    ]
+  },
+  {
+    "application_id": "APP-IT-04",
+    "decision": "DECLINE",
+    "score": 40,
+    "reasons": [
+      "SCORE_BELOW_CUTOFF"
+    ]
+  }
+]

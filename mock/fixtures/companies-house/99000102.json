@@ -1,0 +1,23 @@
+{
+  "company_number": "99000102",
+  "company_name": "PENNINE HAULAGE LTD",
+  "company_status": "liquidation",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "date_of_creation": "2011-11-03",
+  "sic_codes": [
+    "49410"
+  ],
+  "registered_office_address": {
+    "premises": "4",
+    "address_line_1": "Canal Street",
+    "locality": "Halifax",
+    "region": "West Yorkshire",
+    "postal_code": "HX1 2RE",
+    "country": "United Kingdom"
+  },
+  "has_insolvency_history": true,
+  "links": {
+    "self": "/company/99000102"
+  }
+}

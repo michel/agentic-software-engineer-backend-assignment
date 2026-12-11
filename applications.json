@@ -1,0 +1,218 @@
+[
+  {
+    "application_id": "APP-NL-01",
+    "country": "NL",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Brouwer Transport B.V.",
+      "registration_number": "90000101"
+    },
+    "requested_amount": 45000,
+    "asset_value": 55000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-NL-02",
+    "country": "NL",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Van Dijk Bouwmaterialen B.V.",
+      "registration_number": "90000102"
+    },
+    "requested_amount": 30000,
+    "asset_value": 40000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-NL-03",
+    "country": "NL",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Kleinhout Fietsen B.V.",
+      "registration_number": "90000103"
+    },
+    "requested_amount": 4000,
+    "asset_value": 8000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-NL-04",
+    "country": "NL",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Noordzee Logistiek B.V.",
+      "registration_number": "90000104"
+    },
+    "requested_amount": 80000,
+    "asset_value": 120000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-NL-05",
+    "country": "NL",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Veldkamp Agri B.V.",
+      "registration_number": "90000105"
+    },
+    "requested_amount": 40000,
+    "asset_value": 50000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-NL-06",
+    "country": "NL",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Lindeboom Machines B.V.",
+      "registration_number": "90000106"
+    },
+    "requested_amount": 35000,
+    "asset_value": 50000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-UK-01",
+    "country": "UK",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Harlow Plant Hire Ltd",
+      "registration_number": "99000101"
+    },
+    "requested_amount": 120000,
+    "asset_value": 200000,
+    "currency": "GBP"
+  },
+  {
+    "application_id": "APP-UK-02",
+    "country": "UK",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Pennine Haulage Ltd",
+      "registration_number": "99000102"
+    },
+    "requested_amount": 60000,
+    "asset_value": 75000,
+    "currency": "GBP"
+  },
+  {
+    "application_id": "APP-UK-03",
+    "country": "UK",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Castlefield Print Ltd",
+      "registration_number": "99000103"
+    },
+    "requested_amount": 1200000,
+    "asset_value": 2000000,
+    "currency": "GBP"
+  },
+  {
+    "application_id": "APP-UK-04",
+    "country": "UK",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Ashby Catering Equipment Ltd",
+      "registration_number": "99000104"
+    },
+    "requested_amount": 25000,
+    "asset_value": 30000,
+    "currency": "GBP"
+  },
+  {
+    "application_id": "APP-UK-05",
+    "country": "UK",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Thornbury Scaffolding Ltd",
+      "registration_number": "99000105"
+    },
+    "requested_amount": 50000,
+    "asset_value": 80000,
+    "currency": "GBP"
+  },
+  {
+    "application_id": "APP-UK-06",
+    "country": "UK",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Redmoor Fabrication Ltd",
+      "registration_number": "99000106"
+    },
+    "requested_amount": 90000,
+    "asset_value": 90000,
+    "currency": "GBP"
+  },
+  {
+    "application_id": "APP-IT-01",
+    "country": "IT",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Officine Bianchi S.r.l.",
+      "registration_number": "99000010159"
+    },
+    "requested_amount": 75000,
+    "asset_value": 100000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-IT-02",
+    "country": "IT",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Trasporti Colombo S.r.l.",
+      "registration_number": "99000020158"
+    },
+    "requested_amount": 50000,
+    "asset_value": 70000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-IT-03",
+    "country": "IT",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Edilizia Ferraro S.r.l.",
+      "registration_number": "99000030157"
+    },
+    "requested_amount": 20000,
+    "asset_value": 40000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-IT-04",
+    "country": "IT",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Marmi Santoro S.r.l.",
+      "registration_number": "99000040156"
+    },
+    "requested_amount": 85000,
+    "asset_value": 100000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-IT-05",
+    "country": "IT",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Rinaldi Macchine Agricole S.r.l.",
+      "registration_number": "99000050155"
+    },
+    "requested_amount": 40000,
+    "asset_value": 50000,
+    "currency": "EUR"
+  },
+  {
+    "application_id": "APP-IT-06",
+    "country": "IT",
+    "assessment_date": "2026-12-01",
+    "company": {
+      "name": "Costa Imballaggi S.r.l.",
+      "registration_number": "99000060154"
+    },
+    "requested_amount": 60000,
+    "asset_value": 75000,
+    "currency": "EUR"
+  }
+]

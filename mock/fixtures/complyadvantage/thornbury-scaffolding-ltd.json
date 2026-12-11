@@ -1,0 +1,28 @@
+{
+  "content": {
+    "data": {
+      "id": 7308252,
+      "match_status": "potential_match",
+      "risk_level": "unknown",
+      "total_hits": 1,
+      "hits": [
+        {
+          "score": 85,
+          "match_types": [
+            "name_fuzzy"
+          ],
+          "is_whitelisted": false,
+          "doc": {
+            "name": "Thornbury Scaffolding Limited",
+            "types": [
+              "sanction"
+            ],
+            "sources": [
+              "uk-sanctions-list"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

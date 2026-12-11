@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "GB-X-921949626",
+      "country": "GB",
+      "regNo": "99000101",
+      "name": "Harlow Plant Hire Ltd",
+      "status": "Active",
+      "address": {
+        "simpleValue": "12 Mill Lane, Harlow, CM20 2QS",
+        "postCode": "CM20 2QS"
+      },
+      "activityCode": "77320"
+    }
+  ]
+}

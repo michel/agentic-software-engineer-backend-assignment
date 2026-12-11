@@ -1,0 +1,63 @@
+{
+  "companyId": "NL-X-604300302",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "NL-X-604300302",
+    "companySummary": {
+      "businessName": "Kleinhout Fietsen B.V.",
+      "country": "NL",
+      "companyRegistrationNumber": "90000103",
+      "mainActivity": {
+        "code": "4764"
+      },
+      "companyStatus": {
+        "status": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Kleinhout Fietsen B.V.",
+        "companyRegistrationNumber": "90000103",
+        "country": "NL",
+        "companyRegistrationDate": "2019-01-10T00:00:00Z",
+        "legalForm": {
+          "description": "Besloten vennootschap"
+        },
+        "companyStatus": {
+          "status": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "A",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "94"
+        },
+        "creditLimit": {
+          "currency": "EUR",
+          "value": "4000"
+        },
+        "pod": 0.4
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "courtData": []
+    },
+    "additionalInformation": {
+      "misc": {
+        "kvkStatus": "Actief"
+      }
+    }
+  }
+}

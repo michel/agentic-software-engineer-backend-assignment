@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "NL-X-806869124",
+      "country": "NL",
+      "regNo": "90000105",
+      "name": "Veldkamp Agri B.V.",
+      "status": "Active",
+      "address": {
+        "simpleValue": "Dorpsstraat 3, Goor, 7471AA",
+        "postCode": "7471AA"
+      },
+      "activityCode": "0161"
+    }
+  ]
+}

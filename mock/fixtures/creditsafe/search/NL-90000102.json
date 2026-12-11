@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "NL-X-056658996",
+      "country": "NL",
+      "regNo": "90000102",
+      "name": "Van Dijk Bouwmaterialen B.V.",
+      "status": "NonActive",
+      "address": {
+        "simpleValue": "Industrieweg 22, Utrecht, 3542AD",
+        "postCode": "3542AD"
+      },
+      "activityCode": "4673"
+    }
+  ]
+}

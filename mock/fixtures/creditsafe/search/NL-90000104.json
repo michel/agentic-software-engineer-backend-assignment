@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "NL-X-849662935",
+      "country": "NL",
+      "regNo": "90000104",
+      "name": "Noordzee Logistiek B.V.",
+      "status": "Active",
+      "address": {
+        "simpleValue": "Havenweg 60, IJmuiden, 1976BV",
+        "postCode": "1976BV"
+      },
+      "activityCode": "5229"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "companyId": "NL-X-056658996",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "NL-X-056658996",
+    "companySummary": {
+      "businessName": "Van Dijk Bouwmaterialen B.V.",
+      "country": "NL",
+      "companyRegistrationNumber": "90000102",
+      "mainActivity": {
+        "code": "4673"
+      },
+      "companyStatus": {
+        "status": "NonActive"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Van Dijk Bouwmaterialen B.V.",
+        "companyRegistrationNumber": "90000102",
+        "country": "NL",
+        "companyRegistrationDate": "2009-06-15T00:00:00Z",
+        "legalForm": {
+          "description": "Besloten vennootschap"
+        },
+        "companyStatus": {
+          "status": "NonActive"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "B",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "78"
+        },
+        "creditLimit": {
+          "currency": "EUR",
+          "value": "20000"
+        },
+        "pod": 1.5
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "courtData": []
+    },
+    "additionalInformation": {
+      "misc": {
+        "kvkStatus": "Uitgeschreven"
+      }
+    }
+  }
+}

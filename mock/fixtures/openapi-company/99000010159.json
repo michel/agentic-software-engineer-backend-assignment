@@ -1,0 +1,46 @@
+{
+  "data": {
+    "companyDetails": {
+      "vatCode": "99000010159",
+      "taxCode": "99000010159",
+      "companyName": "Officine Bianchi S.r.l.",
+      "lastUpdateDate": "2026-11-30T00:00:00.000Z"
+    },
+    "address": {
+      "streetName": "Via Garibaldi 152",
+      "zipCode": "20141",
+      "town": "Milano",
+      "region": {
+        "description": "Lombardia"
+      },
+      "country": {
+        "code": "IT"
+      }
+    },
+    "companyStatus": {
+      "activityStatus": {
+        "code": "A",
+        "description": "Enable"
+      }
+    },
+    "companyDates": {
+      "registrationDate": "2010-05-12T00:00:00.000Z",
+      "incorporationDate": "2010-05-12T00:00:00.000Z",
+      "startDate": "2010-05-12T00:00:00.000Z"
+    },
+    "legalForm": {
+      "detailedLegalForm": {
+        "code": "SR",
+        "description": "SOCIETA' A RESPONSABILITA' LIMITATA"
+      }
+    },
+    "atecoClassification": {
+      "ateco2022": {
+        "code": "282100"
+      }
+    }
+  },
+  "success": true,
+  "message": "",
+  "error": null
+}

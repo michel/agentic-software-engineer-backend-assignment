@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "GB-X-622812752",
+      "country": "GB",
+      "regNo": "99000103",
+      "name": "Castlefield Print Ltd",
+      "status": "Active",
+      "address": {
+        "simpleValue": "88 Deansgate, Manchester, M3 2FW",
+        "postCode": "M3 2FW"
+      },
+      "activityCode": "18129"
+    }
+  ]
+}

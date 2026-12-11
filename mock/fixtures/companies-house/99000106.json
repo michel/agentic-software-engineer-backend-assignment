@@ -1,0 +1,23 @@
+{
+  "company_number": "99000106",
+  "company_name": "REDMOOR FABRICATION LTD",
+  "company_status": "active",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "date_of_creation": "2025-01-20",
+  "sic_codes": [
+    "25110"
+  ],
+  "registered_office_address": {
+    "premises": "31",
+    "address_line_1": "Forge Road",
+    "locality": "Redditch",
+    "region": "Worcestershire",
+    "postal_code": "B97 4AB",
+    "country": "United Kingdom"
+  },
+  "has_insolvency_history": false,
+  "links": {
+    "self": "/company/99000106"
+  }
+}

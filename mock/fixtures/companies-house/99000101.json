@@ -1,0 +1,23 @@
+{
+  "company_number": "99000101",
+  "company_name": "HARLOW PLANT HIRE LTD",
+  "company_status": "active",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "date_of_creation": "2015-04-22",
+  "sic_codes": [
+    "77320"
+  ],
+  "registered_office_address": {
+    "premises": "12",
+    "address_line_1": "Mill Lane",
+    "locality": "Harlow",
+    "region": "Essex",
+    "postal_code": "CM20 2QS",
+    "country": "United Kingdom"
+  },
+  "has_insolvency_history": false,
+  "links": {
+    "self": "/company/99000101"
+  }
+}

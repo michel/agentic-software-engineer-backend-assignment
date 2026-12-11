@@ -1,0 +1,63 @@
+{
+  "companyId": "NL-X-614276900",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "NL-X-614276900",
+    "companySummary": {
+      "businessName": "Brouwer Transport B.V.",
+      "country": "NL",
+      "companyRegistrationNumber": "90000101",
+      "mainActivity": {
+        "code": "4941"
+      },
+      "companyStatus": {
+        "status": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Brouwer Transport B.V.",
+        "companyRegistrationNumber": "90000101",
+        "country": "NL",
+        "companyRegistrationDate": "2012-03-01T00:00:00Z",
+        "legalForm": {
+          "description": "Besloten vennootschap"
+        },
+        "companyStatus": {
+          "status": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "B",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "88"
+        },
+        "creditLimit": {
+          "currency": "EUR",
+          "value": "27500"
+        },
+        "pod": 0.8
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "courtData": []
+    },
+    "additionalInformation": {
+      "misc": {
+        "kvkStatus": "Actief"
+      }
+    }
+  }
+}

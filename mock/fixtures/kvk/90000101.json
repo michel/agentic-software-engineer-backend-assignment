@@ -1,0 +1,41 @@
+{
+  "kvkNummer": "90000101",
+  "indNonMailing": "Nee",
+  "naam": "Brouwer Transport B.V.",
+  "formeleRegistratiedatum": "20120301",
+  "materieleRegistratie": {
+    "datumAanvang": "20120301"
+  },
+  "statutaireNaam": "Brouwer Transport B.V.",
+  "handelsnamen": [
+    {
+      "naam": "Brouwer Transport B.V.",
+      "volgorde": 0
+    }
+  ],
+  "sbiActiviteiten": [
+    {
+      "sbiCode": "4941",
+      "indHoofdactiviteit": "Ja"
+    }
+  ],
+  "_embedded": {
+    "eigenaar": {
+      "rechtsvorm": "BeslotenVennootschap",
+      "uitgebreideRechtsvorm": "Besloten Vennootschap"
+    },
+    "hoofdvestiging": {
+      "adressen": [
+        {
+          "type": "bezoekadres",
+          "indAfgeschermd": "Nee",
+          "straatnaam": "Stationsweg",
+          "huisnummer": 149,
+          "postcode": "3011TE",
+          "plaats": "Rotterdam",
+          "land": "Nederland"
+        }
+      ]
+    }
+  }
+}

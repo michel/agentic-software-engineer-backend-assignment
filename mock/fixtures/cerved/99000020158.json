@@ -1,0 +1,14 @@
+{
+  "codiceFiscale": "99000020158",
+  "ragioneSociale": "Trasporti Colombo S.r.l.",
+  "dataElaborazione": "2026-11-30",
+  "cervedGroupScore": {
+    "classe": "VULNERABILITA",
+    "punteggio": 55
+  },
+  "probabilitaDefault12m": 0.045,
+  "fido": {
+    "importo": 7000,
+    "valuta": "EUR"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "content": {
+    "data": {
+      "id": 7332466,
+      "match_status": "potential_match",
+      "risk_level": "unknown",
+      "total_hits": 2,
+      "hits": [
+        {
+          "score": 62,
+          "match_types": [
+            "name_fuzzy"
+          ],
+          "is_whitelisted": false,
+          "doc": {
+            "name": "Noordzee Trading",
+            "types": [
+              "sanction"
+            ],
+            "sources": [
+              "eu-sanctions-list"
+            ]
+          }
+        },
+        {
+          "score": 91,
+          "match_types": [
+            "name_fuzzy"
+          ],
+          "is_whitelisted": false,
+          "doc": {
+            "name": "Noordzee Logistiek BV",
+            "types": [
+              "sanction"
+            ],
+            "sources": [
+              "eu-sanctions-list"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "GB-X-651606322",
+      "country": "GB",
+      "regNo": "99000106",
+      "name": "Redmoor Fabrication Ltd",
+      "status": "Active",
+      "address": {
+        "simpleValue": "31 Forge Road, Redditch, B97 4AB",
+        "postCode": "B97 4AB"
+      },
+      "activityCode": "25110"
+    }
+  ]
+}

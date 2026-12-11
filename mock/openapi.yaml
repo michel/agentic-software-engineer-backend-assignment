@@ -1,0 +1,744 @@
+openapi: 3.1.0
+info:
+  title: Mock external data providers for the lease scoring assignment
+  version: 1.0.0
+  description: |
+    This file is the source of truth for the assignment. Where it differs from a real provider's documentation, follow this file.
+
+    The response shapes are simplified versions of the real provider APIs (KVK, Companies House, Openapi Company IT-full,
+    Creditsafe Connect, ComplyAdvantage). The Cerved and Banca d'Italia Centrale dei Rischi shapes are illustrative: the real
+    interfaces are not public, so the field names here are invented for the assignment.
+
+    Every answer comes from a static fixture. There is no latency, error or rate-limit simulation. Authorization headers are
+    accepted and ignored on every endpoint. Unknown identifiers answer 404 in the provider's own error shape.
+servers:
+  - url: http://localhost:8091
+
+tags:
+  - name: KVK
+    description: Netherlands company register (Handelsregister), Basisprofiel.
+  - name: Companies House
+    description: United Kingdom company register.
+  - name: Openapi Company
+    description: Italian company register (Registro Imprese, InfoCamere) through the Openapi Company API.
+  - name: Creditsafe
+    description: Credit reports for NL and GB companies.
+  - name: Cerved
+    description: Italian credit bureau. Illustrative shape.
+  - name: Banca d'Italia
+    description: Italian central credit register (Centrale dei Rischi). Illustrative shape.
+  - name: ComplyAdvantage
+    description: Sanctions screening for all three countries.
+
+paths:
+  /health:
+    get:
+      summary: Liveness check
+      operationId: health
+      responses:
+        "200":
+          description: The service is up.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status]
+                properties:
+                  status: {type: string, const: ok}
+              example: {status: ok}
+
+  /kvk/api/v1/basisprofielen/{kvkNummer}:
+    get:
+      tags: [KVK]
+      summary: Basisprofiel of a Dutch company
+      operationId: kvkBasisprofiel
+      parameters:
+        - name: kvkNummer
+          in: path
+          required: true
+          description: 8-digit KVK number.
+          schema: {type: string, pattern: "^[0-9]{8}$"}
+      responses:
+        "200":
+          description: The company's Basisprofiel.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/KvkBasisprofiel"}
+              example:
+                kvkNummer: "90000101"
+                indNonMailing: Nee
+                naam: Brouwer Transport B.V.
+                formeleRegistratiedatum: "20120301"
+                materieleRegistratie: {datumAanvang: "20120301"}
+                statutaireNaam: Brouwer Transport B.V.
+                handelsnamen: [{naam: Brouwer Transport B.V., volgorde: 0}]
+                sbiActiviteiten: [{sbiCode: "4941", indHoofdactiviteit: Ja}]
+                _embedded:
+                  eigenaar: {rechtsvorm: BeslotenVennootschap, uitgebreideRechtsvorm: Besloten Vennootschap}
+                  hoofdvestiging:
+                    adressen:
+                      - {type: bezoekadres, indAfgeschermd: Nee, straatnaam: Stationsweg, huisnummer: 149, postcode: 3011TE, plaats: Rotterdam, land: Nederland}
+        "404":
+          description: No company with this KVK number.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/KvkError"}
+              example: {fout: [{code: IPD0005, omschrijving: Het KVK-nummer is niet gevonden}]}
+
+  /companies-house/company/{company_number}:
+    get:
+      tags: [Companies House]
+      summary: Company profile of a UK company
+      operationId: companiesHouseProfile
+      parameters:
+        - name: company_number
+          in: path
+          required: true
+          description: Companies House company number.
+          schema: {type: string}
+      responses:
+        "200":
+          description: The company profile.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CompaniesHouseProfile"}
+              example:
+                company_number: "99000101"
+                company_name: HARLOW PLANT HIRE LTD
+                company_status: active
+                type: ltd
+                jurisdiction: england-wales
+                date_of_creation: "2015-04-22"
+                sic_codes: ["77320"]
+                registered_office_address: {premises: "12", address_line_1: Mill Lane, locality: Harlow, region: Essex, postal_code: CM20 2QS, country: United Kingdom}
+                has_insolvency_history: false
+                links: {self: /company/99000101}
+        "404":
+          description: No company with this number.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CompaniesHouseError"}
+              example: {errors: [{error: company-profile-not-found, type: "ch:service"}]}
+
+  /openapi-company/IT-full/{vatCode}:
+    get:
+      tags: [Openapi Company]
+      summary: Full register profile of an Italian company
+      operationId: italyFullProfile
+      parameters:
+        - name: vatCode
+          in: path
+          required: true
+          description: 11-digit partita IVA. For the companies in this assignment it equals the codice fiscale.
+          schema: {type: string, pattern: "^[0-9]{11}$"}
+      responses:
+        "200":
+          description: The company profile, wrapped in Openapi's envelope.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ItalyFullResponse"}
+              example:
+                data:
+                  companyDetails: {vatCode: "99000010159", taxCode: "99000010159", companyName: Officine Bianchi S.r.l., lastUpdateDate: "2026-11-30T00:00:00.000Z"}
+                  address: {streetName: Via Garibaldi 152, zipCode: "20141", town: Milano, region: {description: Lombardia}, country: {code: IT}}
+                  companyStatus: {activityStatus: {code: A, description: Enable}}
+                  companyDates: {registrationDate: "2010-05-12T00:00:00.000Z", incorporationDate: "2010-05-12T00:00:00.000Z", startDate: "2010-05-12T00:00:00.000Z"}
+                  legalForm: {detailedLegalForm: {code: SR, description: "SOCIETA' A RESPONSABILITA' LIMITATA"}}
+                  atecoClassification: {ateco2022: {code: "282100"}}
+                success: true
+                message: ""
+                error: null
+        "404":
+          description: No company with this number. The real API answers 204 here; this mock answers 404 with the envelope.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ItalyFullResponse"}
+              example: {data: null, success: false, message: company not found, error: null}
+
+  /creditsafe/v1/companies:
+    get:
+      tags: [Creditsafe]
+      summary: Search a company by registration number
+      description: Returns the company's connectId. Use it to fetch the credit report.
+      operationId: creditsafeSearch
+      parameters:
+        - name: countries
+          in: query
+          required: true
+          description: Country code, NL or GB. A comma-separated list is accepted. The application country UK maps to GB.
+          schema: {type: string, examples: [NL]}
+        - name: regNo
+          in: query
+          required: true
+          description: KVK number (NL) or Companies House number (GB).
+          schema: {type: string}
+      responses:
+        "200":
+          description: Search result. An unknown number answers totalSize 0 with a NoResults message.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CreditsafeSearch"}
+              example:
+                totalSize: 1
+                companies:
+                  - {id: NL-X-614276900, country: NL, regNo: "90000101", name: Brouwer Transport B.V., status: Active, address: {simpleValue: "Stationsweg 149, Rotterdam, 3011TE", postCode: 3011TE}, activityCode: "4941"}
+        "400":
+          description: countries or regNo is missing.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CreditsafeBadRequest"}
+              example: {message: Bad Request, details: countries and regNo are required}
+
+  /creditsafe/v1/companies/{connectId}:
+    get:
+      tags: [Creditsafe]
+      summary: Credit report of a company
+      operationId: creditsafeReport
+      parameters:
+        - name: connectId
+          in: path
+          required: true
+          description: The id returned by the search. It cannot be derived from the registration number.
+          schema: {type: string}
+      responses:
+        "200":
+          description: >-
+            The credit report. An NL report has negativeInformation.courtData and additionalInformation. A GB report has
+            negativeInformation.ccjSummary and paymentData instead.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CreditsafeReportResponse"}
+              example:
+                companyId: NL-X-614276900
+                dateOfOrder: "2026-12-01T08:00:00Z"
+                report:
+                  companyId: NL-X-614276900
+                  companySummary: {businessName: Brouwer Transport B.V., country: NL, companyRegistrationNumber: "90000101", mainActivity: {code: "4941"}, companyStatus: {status: Active}}
+                  companyIdentification:
+                    basicInformation: {registeredCompanyName: Brouwer Transport B.V., companyRegistrationNumber: "90000101", country: NL, companyRegistrationDate: "2012-03-01T00:00:00Z", legalForm: {description: Besloten vennootschap}, companyStatus: {status: Active}}
+                  creditScore:
+                    currentCreditRating: {commonValue: B, providerValue: {maxValue: "100", minValue: "1", value: "88"}, creditLimit: {currency: EUR, value: "27500"}, pod: 0.8}
+                  otherInformation: {employeesInformation: [{year: 2026, numberOfEmployees: 10-49}]}
+                  negativeInformation: {courtData: []}
+                  additionalInformation: {misc: {kvkStatus: Actief}}
+        "404":
+          description: No report for this connectId.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CreditsafeMessages"}
+              example: {messages: [{type: Error, code: ReportUnavailableOnline, text: Report is not available online}]}
+
+  /cerved/v1/entities/{codiceFiscale}/score:
+    get:
+      tags: [Cerved]
+      summary: Credit score of an Italian company (illustrative shape)
+      operationId: cervedScore
+      parameters:
+        - name: codiceFiscale
+          in: path
+          required: true
+          description: Codice fiscale of the company (equal to the partita IVA here).
+          schema: {type: string, pattern: "^[0-9]{11}$"}
+      responses:
+        "200":
+          description: The score.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CervedScore"}
+              example:
+                codiceFiscale: "99000010159"
+                ragioneSociale: Officine Bianchi S.r.l.
+                dataElaborazione: "2026-11-30"
+                cervedGroupScore: {classe: SICUREZZA, punteggio: 94}
+                probabilitaDefault12m: 0.006
+                fido: {importo: 40000, valuta: EUR}
+        "404":
+          description: No subject with this codice fiscale.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ItalianError"}
+              example: {errore: {codice: SOGGETTO_NON_TROVATO, messaggio: Nessun soggetto per il codice fiscale indicato}}
+
+  /bancaditalia/cr/v1/soggetti/{codiceFiscale}:
+    get:
+      tags: [Banca d'Italia]
+      summary: Centrale dei Rischi position of an Italian company (illustrative shape)
+      operationId: centraleDeiRischi
+      parameters:
+        - name: codiceFiscale
+          in: path
+          required: true
+          description: Codice fiscale of the company (equal to the partita IVA here).
+          schema: {type: string, pattern: "^[0-9]{11}$"}
+      responses:
+        "200":
+          description: The subject's position with the banking system.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/CentraleDeiRischi"}
+              example:
+                codiceFiscale: "99000010159"
+                denominazione: Officine Bianchi S.r.l.
+                dataRiferimento: "2026-10-31"
+                categorie:
+                  - {categoria: RISCHI_A_SCADENZA, descrizione: Rischi a scadenza, accordato: 80000, utilizzato: 52000}
+                  - {categoria: RISCHI_AUTOLIQUIDANTI, descrizione: Rischi autoliquidanti, accordato: 30000, utilizzato: 11000}
+                  - {categoria: RISCHI_A_REVOCA, descrizione: Rischi a revoca, accordato: 15000, utilizzato: 4000}
+                sofferenze: {presente: false, importo: 0}
+        "404":
+          description: The subject is not in the Centrale dei Rischi.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ItalianError"}
+              example: {errore: {codice: SOGGETTO_NON_CENSITO, messaggio: Soggetto non presente in Centrale dei Rischi}}
+
+  /complyadvantage/searches:
+    post:
+      tags: [ComplyAdvantage]
+      summary: Screen a company name against sanctions lists
+      operationId: complyAdvantageSearch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [search_term]
+              properties:
+                search_term:
+                  type: string
+                  description: The company name. Matched case-insensitively after trimming surrounding spaces.
+                client_ref: {type: string, description: "Your own reference. Ignored by the mock."}
+                filters:
+                  type: object
+                  properties:
+                    types:
+                      type: array
+                      items: {type: string}
+                      description: List types to screen, for example sanction. Ignored by the mock.
+            example: {search_term: Brouwer Transport B.V., client_ref: APP-NL-01, filters: {types: [sanction]}}
+      responses:
+        "200":
+          description: Search result. A name without hits answers match_status no_match and zero hits.
+          content:
+            application/json:
+              schema: {$ref: "#/components/schemas/ComplyAdvantageSearch"}
+              example:
+                content:
+                  data:
+                    id: 7332466
+                    match_status: potential_match
+                    risk_level: unknown
+                    total_hits: 2
+                    hits:
+                      - {score: 62, match_types: [name_fuzzy], is_whitelisted: false, doc: {name: Noordzee Trading, types: [sanction], sources: [eu-sanctions-list]}}
+                      - {score: 91, match_types: [name_fuzzy], is_whitelisted: false, doc: {name: Noordzee Logistiek BV, types: [sanction], sources: [eu-sanctions-list]}}
+        "400":
+          description: search_term is missing or empty.
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status: {type: string}
+                  message: {type: string}
+              example: {status: failure, message: search_term is required}
+
+components:
+  schemas:
+    KvkBasisprofiel:
+      type: object
+      required: [kvkNummer, naam, formeleRegistratiedatum, materieleRegistratie]
+      properties:
+        kvkNummer: {type: string, description: "8-digit KVK number."}
+        indNonMailing: {type: string, enum: [Ja, Nee]}
+        naam: {type: string, description: "Company name."}
+        formeleRegistratiedatum:
+          type: string
+          pattern: "^[0-9]{8}$"
+          description: Date the company was registered in the Handelsregister. Format YYYYMMDD, for example 20120301.
+        materieleRegistratie:
+          type: object
+          required: [datumAanvang]
+          properties:
+            datumAanvang: {type: string, pattern: "^[0-9]{8}$", description: "Start date of the company. Format YYYYMMDD."}
+            datumEinde:
+              type: string
+              pattern: "^[0-9]{8}$"
+              description: >-
+                End date of the registration. Format YYYYMMDD. The key is absent while the company is registered. When it is
+                present the company is no longer active.
+        statutaireNaam: {type: string}
+        handelsnamen:
+          type: array
+          items:
+            type: object
+            properties:
+              naam: {type: string}
+              volgorde: {type: integer}
+        sbiActiviteiten:
+          type: array
+          items:
+            type: object
+            properties:
+              sbiCode: {type: string, description: "Dutch SBI activity code."}
+              indHoofdactiviteit: {type: string, enum: [Ja, Nee], description: "Ja for the main activity."}
+        _embedded:
+          type: object
+          properties:
+            eigenaar:
+              type: object
+              properties:
+                rechtsvorm: {type: string}
+                uitgebreideRechtsvorm: {type: string}
+            hoofdvestiging:
+              type: object
+              properties:
+                adressen:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      type: {type: string}
+                      indAfgeschermd: {type: string}
+                      straatnaam: {type: string}
+                      huisnummer: {type: integer}
+                      postcode: {type: string}
+                      plaats: {type: string}
+                      land: {type: string}
+    KvkError:
+      type: object
+      properties:
+        fout:
+          type: array
+          items:
+            type: object
+            properties:
+              code: {type: string}
+              omschrijving: {type: string}
+
+    CompaniesHouseProfile:
+      type: object
+      required: [company_number, company_name, company_status, date_of_creation]
+      properties:
+        company_number: {type: string}
+        company_name: {type: string, description: "Registered name, upper case as Companies House publishes it."}
+        company_status:
+          type: string
+          description: Register status. Only "active" means the company is active. Other values include dissolved and liquidation.
+          examples: [active, dissolved, liquidation]
+        type: {type: string, description: "Company type, for example ltd."}
+        jurisdiction: {type: string}
+        date_of_creation: {type: string, format: date, description: "Incorporation date. Format YYYY-MM-DD."}
+        sic_codes: {type: array, items: {type: string}, description: "SIC 2007 codes."}
+        registered_office_address:
+          type: object
+          properties:
+            premises: {type: string}
+            address_line_1: {type: string}
+            locality: {type: string}
+            region: {type: string}
+            postal_code: {type: string}
+            country: {type: string}
+        has_insolvency_history: {type: boolean}
+        links:
+          type: object
+          properties:
+            self: {type: string}
+    CompaniesHouseError:
+      type: object
+      properties:
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              error: {type: string}
+              type: {type: string}
+
+    ItalyFullResponse:
+      type: object
+      required: [data, success]
+      properties:
+        data:
+          oneOf:
+            - type: "null"
+            - $ref: "#/components/schemas/ItalyFullData"
+        success: {type: boolean}
+        message: {type: string}
+        error: {type: ["integer", "null"]}
+    ItalyFullData:
+      type: object
+      required: [companyDetails, companyStatus, companyDates]
+      properties:
+        companyDetails:
+          type: object
+          properties:
+            vatCode: {type: string, description: "Partita IVA, 11 digits."}
+            taxCode: {type: string, description: "Codice fiscale. Equal to the partita IVA for these companies."}
+            companyName: {type: string}
+            lastUpdateDate: {type: string, format: date-time}
+        address:
+          type: object
+          properties:
+            streetName: {type: string}
+            zipCode: {type: string}
+            town: {type: string}
+            region: {type: object, properties: {description: {type: string}}}
+            country: {type: object, properties: {code: {type: string}}}
+        companyStatus:
+          type: object
+          properties:
+            activityStatus:
+              type: object
+              properties:
+                code:
+                  type: string
+                  description: Register status code. "A" means active. Any other code means not active, for example CF (out of business) or IF (in closure).
+                  examples: [A, CF, IF]
+                description: {type: string, description: "Text of the status code, for example Enable for A."}
+        companyDates:
+          type: object
+          properties:
+            registrationDate: {type: string, format: date-time, description: "Date the company was entered in the Registro Imprese. ISO 8601 timestamp at midnight UTC; the date part is the registration date."}
+            incorporationDate: {type: string, format: date-time}
+            startDate: {type: string, format: date-time}
+        legalForm:
+          type: object
+          properties:
+            detailedLegalForm:
+              type: object
+              properties:
+                code: {type: string}
+                description: {type: string}
+        atecoClassification:
+          type: object
+          properties:
+            ateco2022:
+              type: object
+              properties:
+                code: {type: string, description: "ATECO 2022 activity code."}
+
+    CreditsafeSearch:
+      type: object
+      required: [totalSize, companies]
+      properties:
+        totalSize: {type: integer}
+        companies:
+          type: array
+          items:
+            type: object
+            properties:
+              id: {type: string, description: "The connectId. Pass it to /creditsafe/v1/companies/{connectId}."}
+              country: {type: string}
+              regNo: {type: string}
+              name: {type: string}
+              status: {type: string}
+              address:
+                type: object
+                properties:
+                  simpleValue: {type: string}
+                  postCode: {type: string}
+              activityCode: {type: string}
+        messages: {$ref: "#/components/schemas/CreditsafeMessageList"}
+    CreditsafeBadRequest:
+      type: object
+      properties:
+        message: {type: string}
+        details: {type: string}
+    CreditsafeMessageList:
+      type: array
+      items:
+        type: object
+        properties:
+          type: {type: string}
+          code: {type: string}
+          text: {type: string}
+    CreditsafeMessages:
+      type: object
+      properties:
+        messages: {$ref: "#/components/schemas/CreditsafeMessageList"}
+    CreditsafeStatus:
+      type: object
+      properties:
+        status: {type: string, description: "Active or NonActive."}
+        description: {type: string, description: "GB only. The register status in words."}
+    CreditsafeReportResponse:
+      type: object
+      required: [companyId, report]
+      properties:
+        companyId: {type: string}
+        dateOfOrder: {type: string, format: date-time}
+        report:
+          type: object
+          required: [creditScore]
+          properties:
+            companyId: {type: string}
+            companySummary:
+              type: object
+              properties:
+                businessName: {type: string}
+                country: {type: string}
+                companyRegistrationNumber: {type: string}
+                mainActivity: {type: object, properties: {code: {type: string}}}
+                companyStatus: {$ref: "#/components/schemas/CreditsafeStatus"}
+            companyIdentification:
+              type: object
+              properties:
+                basicInformation:
+                  type: object
+                  properties:
+                    registeredCompanyName: {type: string}
+                    companyRegistrationNumber: {type: string}
+                    country: {type: string}
+                    companyRegistrationDate: {type: string, format: date-time}
+                    legalForm: {type: object, properties: {description: {type: string}}}
+                    companyStatus: {$ref: "#/components/schemas/CreditsafeStatus"}
+            creditScore:
+              type: object
+              properties:
+                currentCreditRating:
+                  type: object
+                  required: [pod]
+                  properties:
+                    commonValue: {type: string, description: "Letter rating, A (lowest risk) to E."}
+                    providerValue:
+                      type: object
+                      description: Creditsafe's own score. All three values are strings.
+                      properties:
+                        maxValue: {type: string}
+                        minValue: {type: string}
+                        value: {type: string}
+                    creditLimit:
+                      type: object
+                      properties:
+                        currency: {type: string}
+                        value: {type: string, description: "Recommended credit limit in major units, as a string."}
+                    pod:
+                      type: number
+                      description: >-
+                        Probability of default within 12 months, as a PERCENTAGE. 0.8 means 0.8 %, which is the fraction
+                        0.008. Divide by 100 to get a fraction.
+            otherInformation:
+              type: object
+              properties:
+                employeesInformation:
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      year: {type: integer}
+                      numberOfEmployees: {type: string}
+            negativeInformation:
+              type: object
+              description: NL reports carry courtData. GB reports carry ccjSummary and countyCourtJudgements.
+              properties:
+                courtData: {type: array, items: {type: object}}
+                ccjSummary:
+                  type: object
+                  properties:
+                    exactRegistered: {type: integer}
+                    numberOfSatisfied: {type: integer}
+                    valueOfExact: {type: number}
+                    numberOfWrits: {type: integer}
+                countyCourtJudgements: {type: object}
+            additionalInformation:
+              type: object
+              description: NL only.
+              properties:
+                misc: {type: object, properties: {kvkStatus: {type: string}}}
+            paymentData:
+              type: object
+              description: GB only.
+              properties:
+                dbt: {type: number, description: "Average days beyond terms."}
+                paymentsOnFile: {type: integer}
+                totalInvoiceValues: {type: number}
+                paymentTrend: {type: string}
+
+    CervedScore:
+      type: object
+      required: [codiceFiscale, probabilitaDefault12m]
+      properties:
+        codiceFiscale: {type: string}
+        ragioneSociale: {type: string, description: "Company name."}
+        dataElaborazione: {type: string, format: date, description: "Date the score was computed."}
+        cervedGroupScore:
+          type: object
+          properties:
+            classe: {type: string, description: "Risk class, SICUREZZA, SOLVIBILITA, VULNERABILITA or RISCHIO."}
+            punteggio: {type: integer, minimum: 1, maximum: 100, description: "Score from 1 (highest risk) to 100 (lowest risk)."}
+        probabilitaDefault12m:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Probability of default within 12 months, as a FRACTION. 0.008 means 0.8 %.
+        fido:
+          type: object
+          description: Suggested credit line.
+          properties:
+            importo: {type: number}
+            valuta: {type: string}
+
+    CentraleDeiRischi:
+      type: object
+      required: [codiceFiscale, dataRiferimento, sofferenze]
+      properties:
+        codiceFiscale: {type: string}
+        denominazione: {type: string}
+        dataRiferimento: {type: string, format: date, description: "Reference date of the monthly report."}
+        categorie:
+          type: array
+          description: Exposure per risk category, in EUR.
+          items:
+            type: object
+            properties:
+              categoria: {type: string}
+              descrizione: {type: string}
+              accordato: {type: number, description: "Credit granted, EUR."}
+              utilizzato: {type: number, description: "Credit used, EUR."}
+        sofferenze:
+          type: object
+          required: [presente, importo]
+          description: Bad debt (sofferenza) reported by any intermediary.
+          properties:
+            presente: {type: boolean, description: "True when at least one sofferenza is reported for the company."}
+            importo: {type: number, description: "Total amount in sofferenza, EUR. 0 when presente is false."}
+    ItalianError:
+      type: object
+      properties:
+        errore:
+          type: object
+          properties:
+            codice: {type: string}
+            messaggio: {type: string}
+
+    ComplyAdvantageSearch:
+      type: object
+      properties:
+        content:
+          type: object
+          properties:
+            data:
+              type: object
+              required: [match_status, total_hits, hits]
+              properties:
+                id: {type: integer}
+                match_status: {type: string, description: "no_match when there are no hits, otherwise potential_match."}
+                risk_level: {type: string}
+                total_hits: {type: integer}
+                hits:
+                  type: array
+                  description: All hits, in no particular order.
+                  items:
+                    type: object
+                    properties:
+                      score: {type: integer, minimum: 0, maximum: 100, description: "Match strength of this hit, 0 to 100."}
+                      match_types: {type: array, items: {type: string}}
+                      is_whitelisted: {type: boolean}
+                      doc:
+                        type: object
+                        properties:
+                          name: {type: string, description: "Name of the listed entity."}
+                          types: {type: array, items: {type: string}}
+                          sources: {type: array, items: {type: string}}

@@ -1,0 +1,77 @@
+{
+  "companyId": "GB-X-651606322",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "GB-X-651606322",
+    "companySummary": {
+      "businessName": "Redmoor Fabrication Ltd",
+      "country": "GB",
+      "companyRegistrationNumber": "99000106",
+      "mainActivity": {
+        "code": "25110"
+      },
+      "companyStatus": {
+        "status": "Active",
+        "description": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Redmoor Fabrication Ltd",
+        "companyRegistrationNumber": "99000106",
+        "country": "GB",
+        "companyRegistrationDate": "2025-01-20T00:00:00Z",
+        "legalForm": {
+          "description": "Private limited with Share Capital"
+        },
+        "companyStatus": {
+          "status": "Active",
+          "description": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "C",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "55"
+        },
+        "creditLimit": {
+          "currency": "GBP",
+          "value": "18000"
+        },
+        "pod": 3.0
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "ccjSummary": {
+        "exactRegistered": 0,
+        "numberOfSatisfied": 0,
+        "valueOfExact": 0,
+        "numberOfWrits": 0
+      },
+      "countyCourtJudgements": {
+        "registered": {
+          "exact": [],
+          "possible": []
+        }
+      }
+    },
+    "paymentData": {
+      "dbt": 9.0,
+      "paymentsOnFile": 25,
+      "totalInvoiceValues": 275000,
+      "paymentTrend": "Stable"
+    }
+  }
+}

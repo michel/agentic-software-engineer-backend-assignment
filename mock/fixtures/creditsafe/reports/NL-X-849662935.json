@@ -1,0 +1,63 @@
+{
+  "companyId": "NL-X-849662935",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "NL-X-849662935",
+    "companySummary": {
+      "businessName": "Noordzee Logistiek B.V.",
+      "country": "NL",
+      "companyRegistrationNumber": "90000104",
+      "mainActivity": {
+        "code": "5229"
+      },
+      "companyStatus": {
+        "status": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Noordzee Logistiek B.V.",
+        "companyRegistrationNumber": "90000104",
+        "country": "NL",
+        "companyRegistrationDate": "2016-09-01T00:00:00Z",
+        "legalForm": {
+          "description": "Besloten vennootschap"
+        },
+        "companyStatus": {
+          "status": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "B",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "91"
+        },
+        "creditLimit": {
+          "currency": "EUR",
+          "value": "60000"
+        },
+        "pod": 0.6
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "courtData": []
+    },
+    "additionalInformation": {
+      "misc": {
+        "kvkStatus": "Actief"
+      }
+    }
+  }
+}

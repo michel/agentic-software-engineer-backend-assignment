@@ -1,0 +1,29 @@
+{
+  "codiceFiscale": "99000020158",
+  "denominazione": "Trasporti Colombo S.r.l.",
+  "dataRiferimento": "2026-10-31",
+  "categorie": [
+    {
+      "categoria": "RISCHI_A_SCADENZA",
+      "descrizione": "Rischi a scadenza",
+      "accordato": 90000,
+      "utilizzato": 59000
+    },
+    {
+      "categoria": "RISCHI_AUTOLIQUIDANTI",
+      "descrizione": "Rischi autoliquidanti",
+      "accordato": 30000,
+      "utilizzato": 12500
+    },
+    {
+      "categoria": "RISCHI_A_REVOCA",
+      "descrizione": "Rischi a revoca",
+      "accordato": 15000,
+      "utilizzato": 5000
+    }
+  ],
+  "sofferenze": {
+    "presente": true,
+    "importo": 12000
+  }
+}

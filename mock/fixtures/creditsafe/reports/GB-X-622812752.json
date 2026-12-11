@@ -1,0 +1,77 @@
+{
+  "companyId": "GB-X-622812752",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "GB-X-622812752",
+    "companySummary": {
+      "businessName": "Castlefield Print Ltd",
+      "country": "GB",
+      "companyRegistrationNumber": "99000103",
+      "mainActivity": {
+        "code": "18129"
+      },
+      "companyStatus": {
+        "status": "Active",
+        "description": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Castlefield Print Ltd",
+        "companyRegistrationNumber": "99000103",
+        "country": "GB",
+        "companyRegistrationDate": "2005-02-08T00:00:00Z",
+        "legalForm": {
+          "description": "Private limited with Share Capital"
+        },
+        "companyStatus": {
+          "status": "Active",
+          "description": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "A",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "97"
+        },
+        "creditLimit": {
+          "currency": "GBP",
+          "value": "1000000"
+        },
+        "pod": 0.2
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "ccjSummary": {
+        "exactRegistered": 0,
+        "numberOfSatisfied": 0,
+        "valueOfExact": 0,
+        "numberOfWrits": 0
+      },
+      "countyCourtJudgements": {
+        "registered": {
+          "exact": [],
+          "possible": []
+        }
+      }
+    },
+    "paymentData": {
+      "dbt": 6.0,
+      "paymentsOnFile": 16,
+      "totalInvoiceValues": 200000,
+      "paymentTrend": "Stable"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "codiceFiscale": "99000010159",
+  "ragioneSociale": "Officine Bianchi S.r.l.",
+  "dataElaborazione": "2026-11-30",
+  "cervedGroupScore": {
+    "classe": "SICUREZZA",
+    "punteggio": 94
+  },
+  "probabilitaDefault12m": 0.006,
+  "fido": {
+    "importo": 40000,
+    "valuta": "EUR"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "NL-X-484040021",
+      "country": "NL",
+      "regNo": "90000106",
+      "name": "Lindeboom Machines B.V.",
+      "status": "Active",
+      "address": {
+        "simpleValue": "Molenlaan 18, Eindhoven, 5611CD",
+        "postCode": "5611CD"
+      },
+      "activityCode": "4662"
+    }
+  ]
+}

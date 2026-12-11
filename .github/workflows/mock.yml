@@ -1,0 +1,35 @@
+name: mock
+
+on:
+  push:
+    paths:
+      - "mock/**"
+      - "applications.json"
+      - "docker-compose.yml"
+      - ".github/workflows/mock.yml"
+  pull_request:
+    paths:
+      - "mock/**"
+      - "applications.json"
+      - "docker-compose.yml"
+      - ".github/workflows/mock.yml"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mock
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: mock/go.mod
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+      - name: go vet
+        run: go vet ./...
+      - name: go test
+        run: go test ./...
+      - name: docker build
+        run: docker build -t lease-mock .

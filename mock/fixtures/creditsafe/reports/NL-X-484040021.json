@@ -1,0 +1,63 @@
+{
+  "companyId": "NL-X-484040021",
+  "dateOfOrder": "2026-12-01T08:00:00Z",
+  "report": {
+    "companyId": "NL-X-484040021",
+    "companySummary": {
+      "businessName": "Lindeboom Machines B.V.",
+      "country": "NL",
+      "companyRegistrationNumber": "90000106",
+      "mainActivity": {
+        "code": "4662"
+      },
+      "companyStatus": {
+        "status": "Active"
+      }
+    },
+    "companyIdentification": {
+      "basicInformation": {
+        "registeredCompanyName": "Lindeboom Machines B.V.",
+        "companyRegistrationNumber": "90000106",
+        "country": "NL",
+        "companyRegistrationDate": "2026-03-15T00:00:00Z",
+        "legalForm": {
+          "description": "Besloten vennootschap"
+        },
+        "companyStatus": {
+          "status": "Active"
+        }
+      }
+    },
+    "creditScore": {
+      "currentCreditRating": {
+        "commonValue": "B",
+        "providerValue": {
+          "maxValue": "100",
+          "minValue": "1",
+          "value": "78"
+        },
+        "creditLimit": {
+          "currency": "EUR",
+          "value": "25000"
+        },
+        "pod": 1.5
+      }
+    },
+    "otherInformation": {
+      "employeesInformation": [
+        {
+          "year": 2026,
+          "numberOfEmployees": "10-49"
+        }
+      ]
+    },
+    "negativeInformation": {
+      "courtData": []
+    },
+    "additionalInformation": {
+      "misc": {
+        "kvkStatus": "Actief"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "totalSize": 1,
+  "companies": [
+    {
+      "id": "NL-X-614276900",
+      "country": "NL",
+      "regNo": "90000101",
+      "name": "Brouwer Transport B.V.",
+      "status": "Active",
+      "address": {
+        "simpleValue": "Stationsweg 149, Rotterdam, 3011TE",
+        "postCode": "3011TE"
+      },
+      "activityCode": "4941"
+    }
+  ]
+}

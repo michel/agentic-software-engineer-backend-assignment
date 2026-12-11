@@ -1,0 +1,23 @@
+{
+  "company_number": "99000105",
+  "company_name": "THORNBURY SCAFFOLDING LTD",
+  "company_status": "active",
+  "type": "ltd",
+  "jurisdiction": "england-wales",
+  "date_of_creation": "2018-07-01",
+  "sic_codes": [
+    "43991"
+  ],
+  "registered_office_address": {
+    "premises": "9",
+    "address_line_1": "Quarry Way",
+    "locality": "Thornbury",
+    "region": "Gloucestershire",
+    "postal_code": "BS35 2LT",
+    "country": "United Kingdom"
+  },
+  "has_insolvency_history": false,
+  "links": {
+    "self": "/company/99000105"
+  }
+}
