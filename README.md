@@ -36,11 +36,11 @@ We would rather see a clear design with half the engine built than a complete en
 
 Spend at most 5 hours. There is no clock and no deadline. We know this is a lot to ask, and we respect your time.
 
-A complete engine is not the goal. Spend the time on the design first. When the time is up, stop and write down what you would do next.
+A complete engine is not the goal. Spend the time on the design; be able to explain things over a complete and working engine.
 
 ## The role
 
-This assignment is for the Senior Full-Stack Software Engineer role (backend focus, AI-native) at DLX. You would build backend features with coding agents, and you are responsible for the code they produce.
+This assignment is for the Senior Software Engineer role (backend focus, AI-native) at DLX. You would build backend features with coding agents, and you are responsible for the code they produce.
 
 `MANIFESTO.md` describes how we work. Read it first. It takes about 10 minutes. Its "business logic" flow is this assignment: define the decision, formalize the rules, challenge edge cases, simulate, let a person validate.
 
