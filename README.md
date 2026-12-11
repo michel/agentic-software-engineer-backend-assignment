@@ -159,6 +159,23 @@ Each provider returns more fields than the rules read. `registration_number` in 
 
 Read the units in `mock/openapi.yaml`. Providers do not agree on them.
 
+## Worked example: APP-NL-01
+
+The application asks for 45,000 EUR on an asset worth 55,000 EUR. The company is `90000101`, and the assessment date is 2026-12-01.
+
+| Step | Data | Result |
+|---|---|---|
+| Amount in range | 45,000 is between 5,000 and 1,000,000 | No reason |
+| Company active | KVK: no `materieleRegistratie.datumEinde` | No reason |
+| Bad debt | Not an Italian application | Rule does not apply |
+| Sanctions | ComplyAdvantage: no hits | No reason |
+| Default probability | Creditsafe: `pod` is 0.8, which is 0.8% | Below 1% → 40 points |
+| Loan-to-value | 45,000 / 55,000 = 81.8% | Up to 85% → 20 points |
+| Company age | KVK: `formeleRegistratiedatum` is `20120301`, so 14 full years | 5 or more → 20 points |
+| Score | 40 + 20 + 20 = 80 | 80 is at or above the NL cutoff of 60 |
+
+No rule fired, so the decision is `APPROVE` with score 80 and no reasons. `expected-decisions.json` has the same result.
+
 ## Test applications
 
 `applications.json` holds 18 applications. `expected-decisions.json` holds the correct result for 12 of them. Use those as acceptance tests.
