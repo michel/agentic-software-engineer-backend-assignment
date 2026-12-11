@@ -15,6 +15,12 @@ import (
 //go:embed fixtures
 var fixtures embed.FS
 
+//go:embed openapi.yaml
+var openAPI []byte
+
+//go:embed docs.html
+var docsPage []byte
+
 var safeID = regexp.MustCompile(`^[A-Za-z0-9-]{1,64}$`)
 
 var nonAlnum = regexp.MustCompile(`[^a-z0-9]+`)
@@ -61,6 +67,12 @@ func newMux() *http.ServeMux {
 	mux.HandleFunc("POST /complyadvantage/searches", complyAdvantageSearch)
 	mux.HandleFunc("GET /health", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, []byte(`{"status":"ok"}`))
+	})
+	mux.HandleFunc("GET /openapi.yaml", func(w http.ResponseWriter, _ *http.Request) {
+		write(w, "application/yaml", http.StatusOK, openAPI)
+	})
+	mux.HandleFunc("GET /docs", func(w http.ResponseWriter, _ *http.Request) {
+		write(w, "text/html; charset=utf-8", http.StatusOK, docsPage)
 	})
 	return mux
 }
@@ -118,7 +130,11 @@ func complyAdvantageSearch(w http.ResponseWriter, r *http.Request) {
 }
 
 func writeJSON(w http.ResponseWriter, status int, body []byte) {
-	w.Header().Set("Content-Type", "application/json")
+	write(w, "application/json", status, body)
+}
+
+func write(w http.ResponseWriter, contentType string, status int, body []byte) {
+	w.Header().Set("Content-Type", contentType)
 	w.WriteHeader(status)
 	_, _ = w.Write(body)
 }

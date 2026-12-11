@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -195,5 +196,21 @@ func TestHealth(t *testing.T) {
 	defer srv.Close()
 	if call(t, srv, http.MethodGet, "/health", "", http.StatusOK)["status"] != "ok" {
 		t.Fatal("health is not ok")
+	}
+}
+
+func TestDocsPageLoadsTheSpec(t *testing.T) {
+	srv := httptest.NewServer(newMux())
+	defer srv.Close()
+	for path, want := range map[string]string{"/docs": "/openapi.yaml", "/openapi.yaml": "openapi: 3.1"} {
+		resp, err := http.Get(srv.URL + path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, _ := io.ReadAll(resp.Body)
+		resp.Body.Close()
+		if resp.StatusCode != http.StatusOK || !strings.Contains(string(body), want) {
+			t.Fatalf("%s: status %d, body does not contain %q", path, resp.StatusCode, want)
+		}
 	}
 }

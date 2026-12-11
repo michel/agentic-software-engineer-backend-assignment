@@ -12,7 +12,9 @@
    curl http://localhost:8091/health
    ```
 
-3. Read this page. It takes about 7 minutes.
+3. Open http://localhost:8091/docs in a browser. It shows every provider endpoint and schema in a [Scalar](https://scalar.com/) API reference. Click "Test Request" on an endpoint to call the mock. No authentication is needed.
+
+4. Read this page. It takes about 7 minutes.
 
 ## The assignment in five lines
 
@@ -44,11 +46,18 @@ The assignment keeps three hard parts of the real engine, at small scale.
 2. **Countries differ.** Each country has its own providers, its own response shapes and units, and sometimes its own rules and thresholds.
 3. **Risk appetite changes.** The business must be able to try a changed rule set on many applications before adopting it.
 
+Your solution must support three kinds of change:
+
+1. **Configuration.** Thresholds, bands and cutoffs change per country without a code change.
+2. **More countries.** A new country brings its own providers and sometimes its own rules.
+3. **More rules.** A new rule can read a provider that no rule reads today.
+
 ## What is in this repository
 
 | Path | What it is |
 |---|---|
 | `mock/` | The mock providers: a small Go service, its fixtures, its tests and `mock/openapi.yaml` |
+| http://localhost:8091/docs | The same OpenAPI file as browsable Scalar docs, with test requests |
 | `applications.json` | 18 lease applications, 6 per country |
 | `expected-decisions.json` | The correct decision for 12 of the 18 |
 | `MANIFESTO.md` | How we work at DLX |

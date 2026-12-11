@@ -2,6 +2,9 @@
 
 1. Start the mock from the repository root: `docker compose up`. It listens on http://localhost:8091.
 2. Check it in a second terminal: `curl http://localhost:8091/health` returns `{"status":"ok"}`.
+3. Open http://localhost:8091/docs to browse the endpoints and schemas, and to send test requests.
+
+The docs page is a [Scalar](https://scalar.com/) API reference. It loads Scalar from a CDN, so it needs an internet connection. The mock itself does not. `GET /openapi.yaml` returns the raw file. Every example value on the page is a real test company.
 
 The mock returns fixed JSON files that copy the shape of the external providers. `openapi.yaml` describes every endpoint and field, with units. It is the source of truth.
 
@@ -81,6 +84,6 @@ curl -X POST http://localhost:8091/complyadvantage/searches \
 
 ## Layout
 
-1. `main.go` maps each route to a fixture directory under `fixtures/`.
+1. `main.go` maps each route to a fixture directory under `fixtures/`. It also serves `openapi.yaml` and `docs.html`.
 2. `fixtures/<provider>/` holds one JSON file per response.
 3. `main_test.go` checks every application in `../applications.json` against the endpoints of its country.

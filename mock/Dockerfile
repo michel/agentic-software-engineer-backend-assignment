@@ -1,7 +1,7 @@
 FROM golang:1.25-alpine AS build
 WORKDIR /src
 COPY go.mod ./
-COPY *.go ./
+COPY *.go openapi.yaml docs.html ./
 COPY fixtures ./fixtures
 RUN CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/mock .
 
