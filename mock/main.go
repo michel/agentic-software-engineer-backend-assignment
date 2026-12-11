@@ -71,6 +71,7 @@ func newMux() *http.ServeMux {
 	mux.HandleFunc("GET /openapi.yaml", func(w http.ResponseWriter, _ *http.Request) {
 		write(w, "application/yaml", http.StatusOK, openAPI)
 	})
+	mux.Handle("GET /{$}", http.RedirectHandler("/docs", http.StatusFound))
 	mux.HandleFunc("GET /docs", func(w http.ResponseWriter, _ *http.Request) {
 		write(w, "text/html; charset=utf-8", http.StatusOK, docsPage)
 	})

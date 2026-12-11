@@ -2,7 +2,7 @@
 
 1. Start the mock from the repository root: `docker compose up`. It listens on http://localhost:8091.
 2. Check it in a second terminal: `curl http://localhost:8091/health` returns `{"status":"ok"}`.
-3. Open http://localhost:8091/docs to browse the endpoints and schemas, and to send test requests.
+3. Open http://localhost:8091/docs to browse the endpoints and schemas, and to send test requests. http://localhost:8091/ redirects there.
 
 The docs page is a [Scalar](https://scalar.com/) API reference. It loads Scalar from a CDN, so it needs an internet connection. The mock itself does not. `GET /openapi.yaml` returns the raw file. Every example value on the page is a real test company.
 

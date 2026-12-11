@@ -214,3 +214,17 @@ func TestDocsPageLoadsTheSpec(t *testing.T) {
 		}
 	}
 }
+
+func TestRootRedirectsToDocs(t *testing.T) {
+	srv := httptest.NewServer(newMux())
+	defer srv.Close()
+	client := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
+	resp, err := client.Get(srv.URL + "/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if resp.StatusCode != http.StatusFound || resp.Header.Get("Location") != "/docs" {
+		t.Fatalf("GET /: status %d, Location %q", resp.StatusCode, resp.Header.Get("Location"))
+	}
+}
