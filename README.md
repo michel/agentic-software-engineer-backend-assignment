@@ -16,7 +16,7 @@ Feed this page and this repository to your coding agent. That is the whole point
 
 3. Open http://localhost:8091/docs in a browser. It shows every provider endpoint and schema in a [Scalar](https://scalar.com/) API reference. Click "Test Request" on an endpoint to call the mock. No authentication is needed.
 
-4. Read this page. It takes about 10 minutes.
+4. Read this page. It takes about 12 minutes.
 
 ## What matters most
 
@@ -161,7 +161,11 @@ Each provider returns more fields than the rules read. `registration_number` in 
 
 Read the units in `mock/openapi.yaml`. Providers do not agree on them.
 
-## Worked example: APP-NL-01
+## Worked examples
+
+All three are published cases. The values are what the mock returns.
+
+### Approve: APP-NL-01
 
 The application asks for 45,000 EUR on an asset worth 55,000 EUR. The company is `90000101`, and the assessment date is 2026-12-01.
 
@@ -176,7 +180,41 @@ The application asks for 45,000 EUR on an asset worth 55,000 EUR. The company is
 | Company age | KVK: `formeleRegistratiedatum` is `20120301`, so 14 full years | 5 or more → 20 points |
 | Score | 40 + 20 + 20 = 80 | 80 is at or above the NL cutoff of 60 |
 
-No rule fired, so the decision is `APPROVE` with score 80 and no reasons. `expected-decisions.json` has the same result.
+No rule fired, so the decision is `APPROVE` with score 80 and no reasons.
+
+### Decline: APP-IT-02
+
+The application asks for 50,000 EUR on an asset worth 70,000 EUR. The company is `99000020158`, and the assessment date is 2026-12-01.
+
+| Step | Data | Result |
+|---|---|---|
+| Amount in range | 50,000 is between 5,000 and 1,000,000 | No reason |
+| Company active | Registro Imprese: activity status code is `A` | No reason |
+| Bad debt | Centrale dei Rischi: `sofferenze.presente` is `true` | `BAD_DEBT_ON_RECORD` |
+| Sanctions | ComplyAdvantage: no hits | No reason |
+| Default probability | Cerved: `probabilitaDefault12m` is 0.045, which is 4.5% | Below 5% → 10 points |
+| Loan-to-value | 50,000 / 70,000 = 71.4% | Up to 85% → 20 points |
+| Company age | Registro Imprese: registered on 2008-10-20, so 18 full years | 5 or more → 20 points |
+| Score | 10 + 20 + 20 = 50 | Below the IT cutoff of 65 → `SCORE_BELOW_CUTOFF` |
+
+Two decline rules fired, so the decision is `DECLINE` with score 50. Both reasons are listed. The score is still computed and reported.
+
+### Refer: APP-NL-04
+
+The application asks for 80,000 EUR on an asset worth 120,000 EUR. The company is `90000104`, and the assessment date is 2026-12-01.
+
+| Step | Data | Result |
+|---|---|---|
+| Amount in range | 80,000 is between 5,000 and 1,000,000 | No reason |
+| Company active | KVK: no `materieleRegistratie.datumEinde` | No reason |
+| Bad debt | Not an Italian application | Rule does not apply |
+| Sanctions | ComplyAdvantage: two hits, scores 62 and 91. The highest is 91 | 85 or higher → `SANCTIONS_POTENTIAL_MATCH` |
+| Default probability | Creditsafe: `pod` is 0.6, which is 0.6% | Below 1% → 40 points |
+| Loan-to-value | 80,000 / 120,000 = 66.7% | Up to 70% → 30 points |
+| Company age | KVK: `formeleRegistratiedatum` is `20160901`, so 10 full years | 5 or more → 20 points |
+| Score | 40 + 30 + 20 = 90 | At or above the NL cutoff of 60 |
+
+No decline rule fired and one refer rule fired, so the decision is `REFER` with score 90. A person now decides.
 
 ## Test applications
 
